@@ -1,7 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Project Overview
 
 Cibo Libro is a web app designed to be the best digital cookbook and cooking assistant available. The goal is to be user's one-stop cooking app for all things food related. We want to orangise users recipes so they never forget one again. Let them browse and choose what to cook for dinner easily. We want to provide all the tools a food lover needs: unit conversion, browsing friends recipes, keeping a shopping list, and so much more. In the future we want to leverage the power of AI to be the cooking-brain for people: generating recipes, smart recommendations, orchastrating cooking and shopping seamlessly, and more. We want this to be a revenue-making product, but not greedy or expensive.

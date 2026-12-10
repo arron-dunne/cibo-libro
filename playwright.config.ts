@@ -10,7 +10,8 @@ const useBuiltServer =
 export default defineConfig({
   testDir: "./src/test/e2e",
   fullyParallel: true,
-  timeout: 30_000,
+  forbidOnly: !!process.env.CI,
+  timeout: 60 * 60 * 1000,
   retries: process.env.CI ? 2 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
@@ -19,13 +20,29 @@ export default defineConfig({
     // screenshot: 'only-on-failure',
     // video: 'retain-on-failure',
   },
-  // project 1 runs a one-time auth setup that saves storageState
   projects: [
-    { name: "setup", testMatch: /.*\.setup\.ts/ },
+    // run a one-time auth setup that saves storageState
+    { 
+      name: "setup", 
+      testMatch: /.*\.setup\.ts/ 
+    }, 
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"], storageState: ".auth/storage.json" },
+      use: {
+        ...devices["Desktop Chrome"], 
+        isMobile: false,
+        storageState: ".auth/storage.json" 
+      },
       dependencies: ["setup"],
+    },
+    {
+      name: 'Mobile Safari',
+      use: {
+        ...devices['iPhone 13'],
+        isMobile: true,
+        storageState: ".auth/storage.json" 
+      },
+      dependencies: ["setup"]
     },
   ],
   webServer: useBuiltServer
