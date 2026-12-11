@@ -1,118 +1,132 @@
-import React, { ButtonHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
+import Link from "next/link";
 
-type Size = "md" | "lg" | "xl" | "custom";
+export type ButtonVariant = "primary" | "secondary" | "tertiary";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: Size;
+/** Complete Tailwind class strings, including any responsive prefixes. */
+export type ButtonStyleProps = {
+  variant?: ButtonVariant;
   width?: string;
   height?: string;
-  invalid?: boolean;
-}
+  padding?: string;
+  textSize?: string;
+  fontWeight?: string;
+  gap?: string;
+  display?: string;
+  rounded?: string;
+  className?: string;
+};
 
-interface TertiaryButtonProps extends ButtonProps {
-  underline?: boolean;
-}
+export type ButtonProps = ComponentProps<"button"> & ButtonStyleProps;
+export type LinkButtonProps = ComponentProps<typeof Link> & ButtonStyleProps;
 
-export function PrimaryButton({
-  size = "md",
+const baseStyles = [
+  "items-center justify-center border cursor-pointer",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600",
+  "disabled:pointer-events-none disabled:opacity-50",
+].join(" ");
+
+const variantStyles: Record<ButtonVariant, string> = {
+  primary:
+    "border-transparent bg-linear-to-r from-orange-500 to-rose-500 text-white hover:brightness-90 active:brightness-75",
+  secondary:
+    "border-orange-500/70 bg-white/50 backdrop-blur-lg text-orange-500 hover:bg-orange-600/5 active:bg-orange-600/10",
+  tertiary:
+    "border-transparent text-orange-600 underline hover:brightness-125 active:brightness-90",
+};
+
+function buttonStyles({
+  variant = "primary",
   width = "w-max",
-  height = "h-max",
-  disabled = false,
-  type = "button",
-  className = "",
-  children,
+  height = "h-auto",
+  padding = "px-4 py-2",
+  textSize = "text-base",
+  fontWeight = "font-bold",
+  gap = "gap-2",
+  display = "inline-flex",
+  rounded = "rounded-full",
+  className,
+}: ButtonStyleProps) {
+  // Each supplied styling prop replaces its default, rather than appending to it.
+  return [
+    baseStyles,
+    variantStyles[variant],
+    width,
+    height,
+    padding,
+    textSize,
+    fontWeight,
+    gap,
+    display,
+    rounded,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export function Button({
+  variant,
+  width,
+  height,
+  padding,
+  textSize,
+  fontWeight,
+  gap,
+  display,
+  rounded,
+  className,
+  type = "button", // change button default from "submit"
   ...props
 }: ButtonProps) {
-  let sizeStyle: string;
-  switch (size) {
-    case "xl":
-      sizeStyle = "px-9 py-5 text-2xl";
-      break;
-
-    case "lg":
-      sizeStyle = "px-5 py-3 text-xl";
-      break;
-
-    case "md":
-      sizeStyle = "px-4 py-2 text-md";
-      break;
-
-    case "custom":
-    default:
-      sizeStyle = "";
-      break;
-  }
-
-  const disabledStyle = disabled
-    ? "cursor-wait brightness-90"
-    : "cursor-pointer hover:brightness-90 active:brightness-75";
-
   return (
     <button
-      className={`${width} ${height} ${sizeStyle} ${disabledStyle} flex no-wrap justify-center items-center gap-2 rounded-full bg-linear-to-r from-orange-500 to-rose-500 text-white font-bold ${className}`}
-      type={type}
       {...props}
-    >
-      {children}
-    </button>
+      type={type}
+      className={buttonStyles({
+        variant,
+        width,
+        height,
+        padding,
+        textSize,
+        fontWeight,
+        gap,
+        display,
+        rounded,
+        className,
+      })}
+    />
   );
 }
 
-export function SecondaryButton({
-  size = "md",
-  width = "w-max",
-  height = "h-max",
-  className = "",
-  type = "button",
-  children,
-  disabled = false,
+export function LinkButton({
+  variant,
+  width,
+  height,
+  padding,
+  textSize,
+  fontWeight,
+  gap,
+  display,
+  rounded,
+  className,
   ...props
-}: ButtonProps) {
-  let sizeStyle: string;
-  switch (size) {
-    case "lg":
-      sizeStyle = "px-4 py-3 text-xl";
-      break;
-
-    case "md":
-      sizeStyle = "px-3 py-2 text-md";
-      break;
-
-    case "custom":
-    default:
-      sizeStyle = "";
-      break;
-  }
-
-  const disabledStyle = disabled
-    ? "cursor-not-allowed brightness-90"
-    : "cursor-pointer hover:bg-orange-600/5 active:bg-orange-600/10";
-
+}: LinkButtonProps) {
   return (
-    <button
-      className={`${width} ${height} ${sizeStyle} ${disabledStyle} flex gap-2 justify-center items-center rounded-full bg-white/50 backdrop-blur-lg border border-orange-500/70 text-orange-500 font-bold ${className}`}
-      type={type}
+    <Link
       {...props}
-    >
-      {children}
-    </button>
-  );
-}
-
-export function TertiaryButton({
-  children,
-  underline=true,
-  type="button",
-  className="",
-  ...props
-}: TertiaryButtonProps) {
-  return (
-    <button
-      className={`${underline ? "underline" : ""} flex no-wrap justify-center items-center gap-2 text-orange-600 font-bold cursor-pointer border border-transparent hover:brightness-125 active:brightness-90 ${className}`}
-      type={type}
-      {...props}
-    >
-      {children}
-    </button>
+      className={buttonStyles({
+        variant,
+        width,
+        height,
+        padding,
+        textSize,
+        fontWeight,
+        gap,
+        display,
+        rounded,
+        className,
+      })}
+    />
   );
 }

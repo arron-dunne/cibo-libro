@@ -184,7 +184,8 @@ On the `/all` endpoint users can view all their recipes stored in the database. 
 
 ## Testing
 
-All tests are saved in `src/test`.
+All tests are saved in `src/test`. Don't run tests unless requested by the user, 
+when you need tests to validate your work ask the user is tests should be run.
 
 ### Test Framwork
 
