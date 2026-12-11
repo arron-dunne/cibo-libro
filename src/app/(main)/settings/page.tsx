@@ -23,12 +23,12 @@ export default async function SettingsPage() {
       <section className="rounded-3xl bg-white p-8">
         <h2 className="text-2xl font-semibold text-slate-800 mb-6 flex items-center gap-4">
           <CircleUserRound size={28} className="shrink-0 text-rose-500" />
-          Account Details
+          Account
         </h2>
 
         <div className="flex items-center justify-between px-2">
-          <p className="text-lg font-medium text-slate-500">Email</p>
-          <p className="text-lg text-slate-800">{email}</p>
+          <p className="text-lg font-medium text-slate-800">Email</p>
+          <p className="text-xl text-black font-bold">{email}</p>
         </div>
 
         <div className="mt-6 flex flex-col gap-6">

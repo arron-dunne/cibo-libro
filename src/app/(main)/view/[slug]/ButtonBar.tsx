@@ -108,10 +108,7 @@ export function ButtonBar({
 
       {/* Deskop bar */}
       <div className="mt-6 hidden md:flex justify-between items-center">
-        <SecondaryLinkButton
-          href="/all"
-          className="w-max flex items-center gap-3 text-lg font-semibold text-slate-900 cursor-pointer hover:brightness-90 active:brightness-75"
-        >
+        <SecondaryLinkButton href="/all">
           <ArrowLeft size={20} />
           <span className="hidden sm:block">Back</span>
         </SecondaryLinkButton>
